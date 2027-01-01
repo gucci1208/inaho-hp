@@ -1,0 +1,51 @@
+---
+layout: default
+---
+<section class="hero">
+  <div class="wrap">
+    <h1><span>病気でも</span><span>美味しく</span><span>食べたい！</span></h1>
+    <img class="hero-art" src="{{ '/assets/img/hero.svg' | relative_url }}" alt="湯気の立つごはんと、実った稲穂のイラスト" width="640" height="560">
+    <div class="hero-text">
+      <p>その気持ちを、管理栄養士が応援します。ご自宅での食事の困りごとを、{{ site.area }}で一緒に考えます。</p>
+      <p><a class="cta" href="{{ '/contact/' | relative_url }}">相談してみる</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section worries">
+  <h2>こんなことで、<wbr>困っていませんか</h2>
+  <ul>
+    <li>食が細くなり、やせてきた</li>
+    <li>糖尿病や腎臓病で、何を食べたらいいかわからない</li>
+    <li>むせることが増えて、食事が心配</li>
+    <li>家族の介護食づくりに疲れてきた</li>
+  </ul>
+</section>
+
+<section class="section tint">
+  <div class="wrap">
+    <h2>いなほにできること</h2>
+    <div class="services">
+      <div><h3>訪問栄養相談</h3><p>ご自宅で、病気やお体の状態に合わせた食事を一緒に考えます。</p></div>
+      <div><h3>介護教室</h3><p>介護する方に向けて、食事の工夫や栄養のとり方をお伝えします。</p></div>
+      <div><h3>料理教室</h3><p>初めての方も、つくって食べる時間を楽しめます。</p></div>
+    </div>
+    <p><a class="more" href="{{ '/service/' | relative_url }}">サービスを詳しく見る</a></p>
+  </div>
+</section>
+
+<section class="wrap section about">
+  <img src="{{ '/assets/img/icon.svg' | relative_url }}" alt="" width="200" height="200">
+  <div>
+    <h2>病院で20年。<wbr>いまは地域で。</h2>
+    <p>管理栄養士の{{ site.owner }}です。病院での勤務経験を生かして、{{ site.area }}で活動しています。</p>
+    <p><a class="more" href="{{ '/profile/' | relative_url }}">プロフィールを見る</a></p>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>新しいコラム</h2>
+  {% assign latest = site.posts | slice: 0, 3 %}
+  {% include column-list.html posts=latest %}
+  <p><a class="more" href="{{ '/column/' | relative_url }}">コラムをすべて見る</a></p>
+</section>

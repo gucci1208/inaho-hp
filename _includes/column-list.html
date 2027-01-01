@@ -1,0 +1,9 @@
+<ul class="column-list">
+{% for post in include.posts %}
+  <li><a href="{{ post.url | relative_url }}">
+    <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y年%-m月%-d日" }}</time>
+    <h3>{{ post.title }}{% if post.sample %} <span class="sample">サンプル</span>{% endif %}</h3>
+    <p>{{ post.description }}</p>
+  </a></li>
+{% endfor %}
+</ul>

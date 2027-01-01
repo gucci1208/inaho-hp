@@ -1,0 +1,21 @@
+---
+layout: page
+title: 事例紹介
+permalink: /cases/
+lead: どのような相談に、どうお応えしているかをご紹介します。
+---
+{% assign items = site.cases | reverse %}
+{% for c in items %}
+<article class="case">
+  <h2>{{ c.title }}{% if c.sample %} <span class="sample">サンプル</span>{% endif %}</h2>
+  <p class="who">{{ c.who }}</p>
+  <dl>
+    <dt>ご相談</dt><dd>{{ c.before }}</dd>
+    <dt>お手伝いしたこと</dt><dd>{{ c.support }}</dd>
+    <dt>その後</dt><dd>{{ c.after }}</dd>
+  </dl>
+</article>
+{% endfor %}
+{% if items.size == 0 %}
+<p>事例は準備中です。ご相談の内容に近い例を知りたい方は、お気軽にお問い合わせください。</p>
+{% endif %}

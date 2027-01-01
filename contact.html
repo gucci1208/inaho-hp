@@ -1,0 +1,13 @@
+---
+layout: page
+title: お問い合わせ
+permalink: /contact/
+lead: お電話か公式LINEで、お気軽にご連絡ください。
+---
+{% include contact-buttons.html %}
+{% if site.line_qr != "" %}<figure class="qr"><img src="{{ site.line_qr | relative_url }}" alt="公式LINEのQRコード" width="220" height="220"><figcaption>スマートフォンで読み取ると、LINEの友だち追加画面が開きます。</figcaption></figure>{% endif %}
+<section class="prose">
+<h2>お伝えいただきたいこと</h2>
+<ul><li>お名前</li><li>お困りのこと（例：食欲がない、むせやすい）</li><li>お住まいの地域</li></ul>
+<p>まとまっていなくても大丈夫です。わかる範囲でお話しください。</p>
+</section>

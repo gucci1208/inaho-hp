@@ -1,0 +1,25 @@
+# ===== サイトの基本設定（ここを書きかえると全ページに反映されます） =====
+title: 管理栄養士事務所いなほ
+description: 宮崎県延岡市の管理栄養士事務所です。訪問栄養相談、介護教室、料理教室を通じて「病気でも美味しく食べたい！」を応援します。
+owner: 上杉 奈穂
+area: 宮崎県延岡市
+
+# ----- お問い合わせ先（空欄のあいだは「準備中」と表示されます） -----
+phone: ""            # 例: "0982-00-0000"
+phone_hours: ""      # 例: "平日 9:00〜17:00"
+line_url: ""         # 例: "https://lin.ee/xxxxxxx"
+line_qr: ""          # 例: "/assets/img/line-qr.png"（画像を置いた場合だけ）
+
+instagram: https://www.instagram.com/inaho.eiyou.care/
+
+# ===== ここから下は通常さわりません =====
+lang: ja
+timezone: Asia/Tokyo
+permalink: /column/:year-:month-:day-:title/
+collections:
+  cases:
+    output: false
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+exclude: [README.md, templates, Gemfile, Gemfile.lock, vendor]

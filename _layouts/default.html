@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% assign desc = page.description | default: site.description %}
+<title>{% if page.title %}{{ page.title | escape }}｜{% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ desc | strip_html | strip_newlines | escape }}">
+<meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+<meta property="og:description" content="{{ desc | strip_html | strip_newlines | escape }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.title }}">
+<link rel="icon" href="{{ '/assets/img/icon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Kaisei+Tokumin:wght@700&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+<a class="skip" href="#main">本文へ進む</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/icon.svg' | relative_url }}" alt="" width="44" height="44"><span><small>管理栄養士事務所</small>いなほ</span></a>
+    <nav aria-label="メニュー">
+      {% assign links = "サービス:/service/,プロフィール:/profile/,事例紹介:/cases/,コラム:/column/,お問い合わせ:/contact/" | split: "," %}
+      {% for l in links %}{% assign p = l | split: ":" %}<a href="{{ p[1] | relative_url }}"{% if page.url contains p[1] %} aria-current="page"{% endif %}{% if p[1] == '/contact/' %} class="nav-contact"{% endif %}>{{ p[0] }}</a>{% endfor %}
+    </nav>
+  </div>
+</header>
+<main id="main">
+{{ content }}
+</main>
+{% unless page.url == '/contact/' %}
+<section class="contact-band" aria-labelledby="cb">
+  <div class="wrap">
+    <div>
+      <h2 id="cb">食事のこと、<wbr>お気軽にご相談ください</h2>
+      <p>ご本人はもちろん、ご家族からのご相談もお受けします。</p>
+    </div>
+    {% include contact-buttons.html %}
+  </div>
+</section>
+{% endunless %}
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>{{ site.title }}</strong><br>{{ site.area }}</p>
+    <p><a href="{{ site.instagram }}">Instagramで活動の様子を見る</a></p>
+    <p class="copy">© {{ site.time | date: "%Y" }} {{ site.title }}</p>
+  </div>
+</footer>
+<div class="mobile-bar">
+  {% if site.phone != "" %}<a class="btn-tel" href="tel:{{ site.phone | remove: '-' }}">電話する</a>{% endif %}
+  {% if site.line_url != "" %}<a class="btn-line" href="{{ site.line_url }}">LINEで相談</a>{% endif %}
+  {% if site.phone == "" and site.line_url == "" %}<a class="btn-tel" href="{{ '/contact/' | relative_url }}">お問い合わせ</a>{% endif %}
+</div>
+</body>
+</html>

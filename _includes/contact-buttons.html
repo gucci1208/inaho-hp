@@ -1,0 +1,12 @@
+<div class="contact-buttons">
+  {% if site.phone != "" %}
+  <a class="btn btn-tel" href="tel:{{ site.phone | remove: '-' }}"><span>お電話</span><strong>{{ site.phone }}</strong>{% if site.phone_hours != "" %}<small>受付 {{ site.phone_hours }}</small>{% endif %}</a>
+  {% else %}
+  <p class="btn btn-tel is-pending"><span>お電話</span><strong>準備中です</strong></p>
+  {% endif %}
+  {% if site.line_url != "" %}
+  <a class="btn btn-line" href="{{ site.line_url }}"><span>公式LINE</span><strong>LINEで相談する</strong></a>
+  {% else %}
+  <p class="btn btn-line is-pending"><span>公式LINE</span><strong>準備中です</strong></p>
+  {% endif %}
+</div>
